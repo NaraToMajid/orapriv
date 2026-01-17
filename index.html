@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORAPRIV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Set Nama -->
+    <div class="set-nama" id="setNama">
+        <div class="nama-judul">MASUKKAN NAMA ANDA</div>
+        <input type="text" class="nama-input" id="namaInput" placeholder="Nama Anda" maxlength="20">
+        <div class="info-text">Nama ini akan tampil di chat</div>
+        <button class="nama-tombol" id="namaTombol">LANJUT</button>
+    </div>
+
+    <!-- Pilihan Room -->
+    <div class="pilih" id="pilih">
+        <div class="pilih-kategori">
+            <div class="judul">KATEGORI</div>
+            <div class="slider">
+                <button class="panah" id="prevKat">‹</button>
+                <div class="container">
+                    <div class="wrapper" id="katWrapper"></div>
+                </div>
+                <button class="panah" id="nextKat">›</button>
+            </div>
+        </div>
+
+        <div class="pilih-room">
+            <div class="judul">ROOM</div>
+            <div class="slider">
+                <button class="panah" id="prevRoom">‹</button>
+                <div class="container">
+                    <div class="wrapper" id="roomWrapper"></div>
+                </div>
+                <button class="panah" id="nextRoom">›</button>
+            </div>
+        </div>
+
+        <div class="online-count" id="onlineCount">
+            <i class="fas fa-user"></i> <span id="onlineCountText">0 online</span>
+        </div>
+
+        <button class="tombol" id="mulai" disabled>MASUK</button>
+    </div>
+
+    <!-- Chat -->
+    <div class="chat" id="chat">
+        <div class="header">
+            <button class="kembali" id="kembali">‹</button>
+            <div class="room" id="roomNama"></div>
+            <div class="header-right">
+                <div class="online-indicator" id="onlineIndicator">
+                    <i class="fas fa-circle"></i> <span id="onlineText">0 online</span>
+                </div>
+                <button class="edit-nama-btn" id="editNamaBtn" title="Ubah Nama">
+                    <i class="fas fa-user-edit"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="pesan-area">
+            <div class="pesan-container" id="pesanContainer">
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <div>Memuat pesan...</div>
+                </div>
+            </div>
+            
+            <div class="input-area">
+                <div class="input-row">
+                    <input type="text" class="input" id="inputPesan" placeholder="ketik..." autocomplete="off">
+                    <button class="action-btn" id="kirim">▶</button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn file-btn" id="btnFile">
+                        <i class="fas fa-paperclip"></i> FILE
+                    </button>
+                    <button class="action-btn" id="btnEmoji">😀</button>
+                </div>
+                
+                <div class="emoji-picker" id="emojiPicker">
+                    <!-- Emoji akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Nama Modal -->
+    <div class="modal-overlay" id="editNamaModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Ubah Nama</h3>
+                <button class="modal-close" id="closeEditModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="modal-input" id="editNamaInput" placeholder="Nama baru" maxlength="20">
+                <div class="modal-info">Nama akan diubah untuk semua pesan</div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" id="cancelEdit">Batal</button>
+                <button class="modal-btn primary" id="saveNama">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input File Tersembunyi -->
+    <input type="file" id="fileInput" style="display: none" accept="*/*">
+
+    <script src="app.js"></script>
+</body>
+</html>
